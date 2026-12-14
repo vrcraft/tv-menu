@@ -96,4 +96,9 @@ body {
   padding: 16px 32px;
   border-radius: 12px;
   font-size: 26px;
+  max-width: 1700px;
+  max-height: 700px;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

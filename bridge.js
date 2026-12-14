@@ -15,6 +15,7 @@ window.TV = {
       else if (tile.settings) AndroidTV.openSettings();
       else if (tile.googleHome) return this.call("openGoogleHome");
       else if (tile.homeSetup) return this.call("openAccessibilitySettings");
+      else if (tile.update) return this.call("selfUpdate");
       return null;
     }
     if (tile.app) return `Would open ${tile.label} (${tile.app})`;
@@ -22,6 +23,7 @@ window.TV = {
     if (tile.settings) return "Would open Settings";
     if (tile.googleHome) return "Would open Google TV's home screen";
     if (tile.homeSetup) return "Would open Settings > Accessibility";
+    if (tile.update) return "Would download and install the newest TV Menu app";
     return `${tile.label} has no action yet`;
   },
 
@@ -30,7 +32,7 @@ window.TV = {
     if (typeof AndroidTV[fn] !== "function") {
       return "Update the TV Menu app to use this (reinstall it with Downloader)";
     }
-    AndroidTV[fn](...args);
-    return null;
+    const result = AndroidTV[fn](...args);
+    return typeof result === "string" && result ? result : null;
   },
 };

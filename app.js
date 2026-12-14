@@ -119,11 +119,11 @@
 
   // ---------- toast ----------
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, ms = 2500) {
     toastEl.textContent = msg;
     toastEl.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2500);
+    toastTimer = setTimeout(() => { toastEl.hidden = true; }, ms);
   }
 
   // ---------- scale the 1920x1080 stage to fit any screen ----------
@@ -153,4 +153,11 @@
   window.Menu = { home: back, toast };
 
   if (rows.length) setFocus(0, 0);
+
+  // On the box: show anything the app recorded last time (a crash, a failed
+  // update, or the Home helper switching on) so it can be photographed.
+  if (window.TV && TV.onBox && typeof AndroidTV.lastProblem === "function") {
+    const p = AndroidTV.lastProblem();
+    if (p) toast(p, 15000);
+  }
 })();

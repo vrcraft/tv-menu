@@ -34,12 +34,31 @@ public class HomeRedirectService extends AccessibilityService {
     private long lastLaunch;
 
     @Override
+    public void onCreate() {
+        super.onCreate();
+        CrashLog.install(this);
+    }
+
+    @Override
     protected void onServiceConnected() {
-        launchers = otherHomePackages(this);
+        try {
+            launchers = otherHomePackages(this);
+            CrashLog.saveText(this, "Home button helper is ON (watching: " + launchers + ")");
+        } catch (Exception ex) {
+            CrashLog.save(this, "Home helper failed to start", ex);
+        }
     }
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent e) {
+        try {
+            handle(e);
+        } catch (Exception ex) {
+            CrashLog.save(this, "Home helper error", ex);
+        }
+    }
+
+    private void handle(AccessibilityEvent e) {
         if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         CharSequence cs = e.getPackageName();
         if (cs == null) return;

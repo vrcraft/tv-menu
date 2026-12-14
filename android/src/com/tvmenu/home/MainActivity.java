@@ -51,6 +51,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        CrashLog.install(this);
         menuUrl = getString(R.string.menu_url).trim();
 
         web = new WebView(this);
@@ -135,11 +136,11 @@ public class MainActivity extends Activity {
         runOnUiThread(() -> web.evaluateJavascript(code, null));
     }
 
-    private void toast(String msg) {
+    void toast(String msg) {
         js("window.Menu && Menu.toast(" + JSONObject.quote(msg) + ")");
     }
 
-    private void start(Intent i, String failMsg) {
+    void start(Intent i, String failMsg) {
         runOnUiThread(() -> {
             try {
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -252,6 +253,18 @@ public class MainActivity extends Activity {
                 } catch (org.json.JSONException ignored) { }
             }
             return out.toString();
+        }
+
+        /** "Update app" tile: reinstalls the newest app from GitHub (unlocks the Home helper). */
+        @JavascriptInterface
+        public String selfUpdate() {
+            return SelfUpdater.start(a);
+        }
+
+        /** The last crash/problem the app recorded, or "" (cleared once read). */
+        @JavascriptInterface
+        public String lastProblem() {
+            return CrashLog.takeLast(a);
         }
 
         @JavascriptInterface

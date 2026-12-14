@@ -8,6 +8,7 @@
 //                         this menu once you open another app)
 //   homeSetup: true       opens Settings > Accessibility to turn on the Home
 //                         button helper ("TV Menu Home button")
+//   update: true          downloads and installs the newest TV Menu app
 //
 // The app package names are the usual Google TV ones. They get checked
 // against what's really installed once the onn box is here.
@@ -33,6 +34,7 @@ window.MENU = {
         { label: "Settings",          settings: true },
         { label: "Google TV Home",    googleHome: true },
         { label: "Home button setup", homeSetup: true },
+        { label: "Update app",        update: true },
       ],
     },
   ],
