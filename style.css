@@ -67,6 +67,7 @@ body {
 
 /* ---------- tiles ---------- */
 .tile {
+  position: relative;
   flex: 0 0 320px;
   height: 180px;
   border-radius: 12px;
@@ -102,3 +103,35 @@ body {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* App tile whose app isn't on the box */
+.tile.missing { opacity: 0.45; }
+.tile-note {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 18px;
+  color: #ffb74d;
+}
+
+/* "Installed apps" screen */
+#applist {
+  position: absolute;
+  inset: 60px 120px;
+  background: #1e1e1e;
+  border-radius: 20px;
+  padding: 32px 48px;
+  box-shadow: 0 0 0 4px #333;
+  z-index: 5;
+}
+#applist h2 { margin: 0 0 20px; font-size: 32px; font-weight: 600; }
+.applist-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 28px;
+}
+.applist-row .pkg { color: #9aa0a6; font-family: monospace; font-size: 24px; }
+.applist-row.sel { background: #eee; color: #111; }
+.applist-row.sel .pkg { color: #444; }

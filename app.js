@@ -33,6 +33,15 @@
       const el = document.createElement("div");
       el.className = "tile";
       el.textContent = tile.label;
+      // On the box: flag app tiles whose app isn't installed (or whose package name is wrong).
+      if (tile.app && TV.onBox && typeof AndroidTV.isInstalled === "function"
+          && !AndroidTV.isInstalled(tile.app)) {
+        el.classList.add("missing");
+        const note = document.createElement("span");
+        note.className = "tile-note";
+        note.textContent = "Not installed";
+        el.appendChild(note);
+      }
       el.addEventListener("click", () => { setFocus(r, c); activate(); });
       track.appendChild(el);
       tileEls[r].push(el);
@@ -81,16 +90,102 @@
 
   function activate() {
     const tile = rows[focus.row].tiles[focus.col];
+    if (tile.appList) { openAppList(); return; }
     const msg = TV.run(tile);
     if (msg) toast(msg);
   }
 
   function back() {
+    if (list.open) { closeAppList(); return; }
     setFocus(0, 0);
+  }
+
+  // ---------- "Installed apps" screen ----------
+  // Lists every app on the box with its package name (what config.js needs).
+  // OK opens the highlighted app, Back closes the list.
+  const list = { open: false, items: [], sel: 0, el: null };
+  const LIST_ROWS = 11;
+
+  function openAppList() {
+    let apps;
+    if (TV.onBox && typeof AndroidTV.listApps === "function") {
+      try { apps = JSON.parse(AndroidTV.listApps()); } catch (e) { apps = []; }
+    } else if (TV.onBox) {
+      toast("Update the TV Menu app to use this");
+      return;
+    } else {
+      apps = [  // PC preview: sample rows only
+        { label: "(sample) YouTube", pkg: "com.google.android.youtube.tv" },
+        { label: "(sample) Netflix", pkg: "com.netflix.ninja" },
+        { label: "(sample) Spotify", pkg: "com.spotify.tv.android" },
+      ];
+    }
+    list.items = apps;
+    list.sel = 0;
+    list.open = true;
+    list.el = document.createElement("div");
+    list.el.id = "applist";
+    stage.appendChild(list.el);
+    drawAppList();
+  }
+
+  function closeAppList() {
+    list.open = false;
+    list.el?.remove();
+    list.el = null;
+  }
+
+  function drawAppList() {
+    const { items, sel } = list;
+    const top = Math.max(0, Math.min(sel - Math.floor(LIST_ROWS / 2), items.length - LIST_ROWS));
+    const shown = items.slice(top, top + LIST_ROWS);
+    list.el.innerHTML = "";
+    const h = document.createElement("h2");
+    h.textContent = `Installed apps (${items.length})  \u2014  OK opens, Back closes`;
+    list.el.appendChild(h);
+    shown.forEach((a, i) => {
+      const row = document.createElement("div");
+      row.className = "applist-row" + (top + i === sel ? " sel" : "");
+      const name = document.createElement("span");
+      name.textContent = a.label;
+      const pkg = document.createElement("span");
+      pkg.className = "pkg";
+      pkg.textContent = a.pkg;
+      row.append(name, pkg);
+      list.el.appendChild(row);
+    });
+    if (!items.length) {
+      const none = document.createElement("div");
+      none.textContent = "No apps found";
+      list.el.appendChild(none);
+    }
+  }
+
+  function listKey(key) {
+    const n = list.items.length;
+    if (key === "ArrowUp") list.sel = Math.max(0, list.sel - 1);
+    else if (key === "ArrowDown") list.sel = Math.min(n - 1, list.sel + 1);
+    else if (key === "Enter" || key === " ") {
+      const a = list.items[list.sel];
+      if (a) {
+        const msg = TV.run({ label: a.label, app: a.pkg });
+        if (msg) toast(msg);
+      }
+      return true;
+    } else if (key === "Escape" || key === "Backspace" || key === "GoBack") {
+      closeAppList();
+      return true;
+    } else if (key !== "ArrowLeft" && key !== "ArrowRight") return false;
+    drawAppList();
+    return true;
   }
 
   // ---------- remote / keyboard ----------
   document.addEventListener("keydown", e => {
+    if (list.open) {
+      if (listKey(e.key)) e.preventDefault();
+      return;
+    }
     switch (e.key) {
       case "ArrowUp":    move(-1, 0); break;
       case "ArrowDown":  move(1, 0); break;

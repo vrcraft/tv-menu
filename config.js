@@ -4,6 +4,7 @@
 //   app: "package.name"   opens an installed Android app
 //   url: "https://..."    opens a web page in the box's browser
 //   settings: true        opens the Android TV settings
+//   appList: true         shows every installed app and its package name
 //   googleHome: true      opens Google TV's own home screen (Home goes back to
 //                         this menu once you open another app)
 //   homeSetup: true       opens Settings > Accessibility to turn on the Home
@@ -33,6 +34,7 @@ window.MENU = {
       tiles: [
         { label: "Settings",          settings: true },
         { label: "Google TV Home",    googleHome: true },
+        { label: "Installed apps",    appList: true },
         // Home button setup / Update app tiles removed: the Home helper is set up
         // over the cable (adb), and app updates go over the cable too. See README notes.
       ],
