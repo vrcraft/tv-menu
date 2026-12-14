@@ -127,14 +127,45 @@
   }
 
   // ---------- scale the 1920x1080 stage to fit any screen ----------
+  // Uses the page's real visible size. (On the box, innerWidth alone can be wrong
+  // while the app is still starting, which made the menu show up zoomed in.)
+  function screenSize() {
+    const d = document.documentElement;
+    const w = Math.min(d.clientWidth || innerWidth, innerWidth || d.clientWidth);
+    const h = Math.min(d.clientHeight || innerHeight, innerHeight || d.clientHeight);
+    return { w, h };
+  }
   function fit() {
-    const s = Math.min(innerWidth / STAGE_W, innerHeight / STAGE_H);
+    const { w, h } = screenSize();
+    if (!w || !h) return;
+    const s = Math.min(w / STAGE_W, h / STAGE_H);
     stage.style.transform = `scale(${s})`;
-    stage.style.left = `${(innerWidth - STAGE_W * s) / 2}px`;
-    stage.style.top = `${(innerHeight - STAGE_H * s) / 2}px`;
+    stage.style.left = `${(w - STAGE_W * s) / 2}px`;
+    stage.style.top = `${(h - STAGE_H * s) / 2}px`;
+    debugInfo(w, h, s);
   }
   addEventListener("resize", fit);
+  addEventListener("load", fit);
+  setTimeout(fit, 300);
+  setTimeout(fit, 1500);
   fit();
+
+  // TEMPORARY: on the box, show screen-size numbers in a corner so we can
+  // see what the TV reports. Remove once the scaling is confirmed right.
+  function debugInfo(w, h, s) {
+    if (!window.TV || !TV.onBox) return;
+    let el = document.getElementById("debug");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "debug";
+      el.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99;font:14px monospace;" +
+        "color:#ff0;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:4px";
+      document.body.appendChild(el);
+    }
+    el.textContent = `inner ${innerWidth}x${innerHeight} | client ${document.documentElement.clientWidth}x` +
+      `${document.documentElement.clientHeight} | screen ${screen.width}x${screen.height} | ` +
+      `dpr ${devicePixelRatio} | scale ${s.toFixed(3)}`;
+  }
 
   // Used by the on-screen test remote (remote.js).
   window.Menu = { home: back, toast };
