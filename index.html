@@ -4,23 +4,72 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TV Menu</title>
+  <!-- Bebas Neue fills in punctuation the Beatles font does not have -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+  <link rel="stylesheet" href="fonts/fabfour.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- Everything is drawn on a fixed 1920x1080 "stage" that gets scaled to fit the screen. -->
   <div id="stage">
+    <!-- Background: the current album's cover (or video), slowly moving, darkened for readability -->
+    <div id="albumbg"></div>
+    <div id="shade"></div>
+
+    <!-- The band, bobbing along the bottom -->
+    <div id="band">
+      <img src="img/chibi1.png" alt="">
+      <img src="img/chibi2.png" alt="">
+      <img src="img/chibi3.png" alt="">
+      <img src="img/chibi4.png" alt="">
+    </div>
+
+    <!-- Please Please Me: the four Beatles leaning in from the edges (ppm.js) -->
+    <div id="ppmband" hidden></div>
+    <!-- With the Beatles: the four faces scattered on the black (wtb.js) -->
+    <div id="wtbband" hidden></div>
+    <!-- Help!: the four parachute down and stand on the bottom (help.js) -->
+    <div id="helpband" hidden></div>
+
     <header id="topbar">
-      <div id="title"></div>
+      <div id="brand">
+        <img id="drum" src="img/drum.png" alt="">
+        <div id="title"></div>
+      </div>
       <div id="clock">
         <span id="time"></span>
         <span id="date"></span>
       </div>
     </header>
     <main id="rows"></main>
+    <!-- Beatles for Sale: small autumn leaves drifting down in front (bfs.js) -->
+    <div id="leaves" hidden></div>
     <div id="toast" hidden></div>
+
+    <!-- Album intro that plays when the menu opens -->
+    <div id="intro" hidden></div>
   </div>
 
   <script src="config.js"></script>
+  <script src="logos.js"></script>
+  <script src="albums.js"></script>
+  <script src="ppm.js"></script>
+  <script src="wtb.js"></script>
+  <script src="ahdn.js"></script>
+  <script src="bfs.js"></script>
+  <script src="help.js"></script>
+  <script src="fab.js"></script>
+  <script src="rs.js"></script>
+  <script src="rev.js"></script>
+  <script src="sgt.js"></script>
+  <script src="mmt.js"></script>
+  <script src="white.js"></script>
+  <script src="ys.js"></script>
+  <script src="abbey.js"></script>
+  <script src="lib.js"></script>
+  <script src="profile.js"></script>
   <script src="bridge.js"></script>
   <script src="app.js"></script>
 

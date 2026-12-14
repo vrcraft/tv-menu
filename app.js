@@ -31,8 +31,23 @@
 
     row.tiles.forEach((tile, c) => {
       const el = document.createElement("div");
-      el.className = "tile";
-      el.textContent = tile.label;
+      el.className = "tile intro";
+      el.style.setProperty("--i", c);            // stagger for the load-in animation
+      const art = logoFor(tile);
+      if (art) {
+        el.classList.add("has-logo");
+        if (art.dark) el.classList.add("dark");
+        if (art.textLogo) el.classList.add("text-logo");
+        el.style.background = art.bg;
+        const logo = document.createElement("div");
+        logo.className = "logo";
+        logo.innerHTML = art.svg;
+        el.appendChild(logo);
+      }
+      const label = document.createElement("span");
+      label.className = "label";
+      label.textContent = tile.label;
+      el.appendChild(label);
       // On the box: flag app tiles whose app isn't installed (or whose package name is wrong).
       if (tile.app && TV.onBox && typeof AndroidTV.isInstalled === "function"
           && !AndroidTV.isInstalled(tile.app)) {
@@ -52,9 +67,20 @@
     trackEls[r] = track;
   });
 
+  // The slide-in plays once per album intro; after that the class is dropped so
+  // focus changes can't restart it.
+  rowsEl.addEventListener("animationend", e => {
+    if (e.animationName === "tilein") e.target.classList.remove("intro");
+  });
+  function resetTiles() {           // used when switching album: slide in again
+    tileEls.flat().forEach(t => t.classList.remove("intro"));
+    void rowsEl.offsetWidth;
+    tileEls.flat().forEach(t => t.classList.add("intro"));
+  }
+
   // ---------- focus ----------
   function setFocus(r, c) {
-    tileEls[focus.row]?.[focus.col]?.classList.remove("focused");
+    tileEls[focus.row]?.[focus.col]?.classList.remove("focused", "intro");
     focus = { row: r, col: c };
     lastCol[r] = c;
     const el = tileEls[r][c];
@@ -91,6 +117,7 @@
   function activate() {
     const tile = rows[focus.row].tiles[focus.col];
     if (tile.appList) { openAppList(); return; }
+    if (tile.shuffle) { if (window.Profile) Profile.shuffle(); return; }
     const msg = TV.run(tile);
     if (msg) toast(msg);
   }
@@ -245,7 +272,7 @@
   fit();
 
   // Used by the on-screen test remote (remote.js).
-  window.Menu = { home: back, toast };
+  window.Menu = { home: back, toast, resetTiles };
 
   if (rows.length) setFocus(0, 0);
 

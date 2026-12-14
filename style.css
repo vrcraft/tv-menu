@@ -1,4 +1,20 @@
-/* Plain base look. All sizes are for a 1920x1080 screen; app.js scales it to fit. */
+/* Sgt. Pepper look. All sizes are for a 1920x1080 screen; app.js scales it to fit. */
+
+/* The Beatles font, traced from the alphabet picture (tools/make_font.py).
+   It only has A-Z and 0-9; other characters (. : + ' etc.) come from Bebas Neue. */
+/* (the @font-face itself is in fonts/fabfour.css) */
+
+:root {
+  --font: "Fab Four", "Bebas Neue", "Arial Narrow", sans-serif;
+  /* profile.js sets these three from the album (albums.js) */
+  --accent: #f7c948;
+  --accent2: #ff4fa3;
+  --dark: #2a0a3d;
+  --gold: var(--accent);
+  --pink: var(--accent2);
+  --ink: var(--dark);
+  --gold-dark: color-mix(in srgb, var(--accent) 65%, #000);
+}
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -10,8 +26,9 @@ html, body {
 }
 
 body {
-  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  color: #eee;
+  font-family: var(--font);
+  color: #fff;
+  letter-spacing: 1px;
 }
 
 #stage {
@@ -19,49 +36,275 @@ body {
   width: 1920px;
   height: 1080px;
   transform-origin: 0 0;
-  background: #141414;
+  background: var(--dark);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+/* ---------- background: the album cover, slowly drifting ---------- */
+#albumbg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#albumbg img, #albumbg video {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2000px;
+  height: 2000px;
+  margin: -1000px 0 0 -1000px;
+  object-fit: cover;
+  filter: blur(2px) saturate(1.15);
+  transform-origin: var(--fx, 50%) var(--fy, 50%);
+  animation: drift 50s ease-in-out infinite alternate;
+  will-change: transform;
+}
+#albumbg video {            /* a looping video fills the screen as-is */
+  width: 1920px; height: 1080px; margin: -540px 0 0 -960px;
+  filter: none; animation: none;
+}
+@keyframes drift {
+  0%   { transform: scale(1.0)  translate(0, 0) rotate(0deg); }
+  50%  { transform: scale(1.12) translate(-40px, 30px) rotate(1deg); }
+  100% { transform: scale(1.05) translate(50px, -40px) rotate(-1deg); }
+}
+
+#shade {               /* darkens the cover so tiles and text stand out */
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      color-mix(in srgb, var(--dark) 88%, transparent) 0%,
+      color-mix(in srgb, var(--dark) 55%, transparent) 45%,
+      color-mix(in srgb, var(--dark) 85%, transparent) 100%);
+}
+
+/* ---------- album intro ---------- */
+#intro {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#intro[hidden] { display: none; }
+#intro img {
+  width: 1080px;
+  height: 1080px;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.8);
+}
+#intro video { width: 1920px; height: 1080px; object-fit: cover; }
+#intro.zoom img { animation: introzoom 4.2s cubic-bezier(.55, 0, .75, .4) forwards; }
+@keyframes introzoom {
+  0%   { opacity: 0; transform: scale(0.9); }
+  15%  { opacity: 1; transform: scale(1); }
+  35%  { transform: scale(1.04); }
+  100% { transform: scale(7); }
+}
+#intro.out { animation: introout 0.9s ease forwards; }
+@keyframes introout { to { opacity: 0; } }
+
+#topbar, #rows, #toast, #applist { position: relative; z-index: 2; }
+
+/* ---------- Please Please Me special (ppm.js) ---------- */
+#intro.ppm { display: block; }
+.ppm-world {
+  position: absolute; left: 0; top: 0;
+  width: 1518px; height: 1518px;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+#intro .ppm-world img {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 0 0;
+  box-shadow: none;
+}
+#intro .ppm-world img.ppm-cover { width: 1080px; height: 1080px; }
+#ppmband, #wtbband, #helpband { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+#wtbband[hidden], #helpband[hidden] { display: none; }
+.help-b { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
+#intro.help { display: block; }
+.help-page { position: absolute; left: 420px; top: 0; width: 1080px; height: 1080px; background: #fff; }
+.help-stamp { position: absolute; background-image: url(albums/help.jpg); background-size: 1080px 1080px; }
+.help-fly { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#intro .help-sway img { width: 100%; height: 100%; box-shadow: none; display: block; }
+.help-sway { width: 100%; height: 100%; transform-origin: 50% 0%; }
+.help-sway img {
+  display: block; width: 100%; height: 100%;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+  animation: helpidle 6s ease-in-out infinite;
+}
+@keyframes helpidle {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(1.2deg); }
+}
+#ppmband[hidden] { display: none; }
+.ppm-b { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; }
+.ppm-b img {
+  display: block; width: 100%; height: 100%;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.55));
+  animation: ppmlean 9s ease-in-out infinite;
+}
+/* ---------- Beatles for Sale special (bfs.js) ---------- */
+#intro.bfs { display: block; }
+#intro img.bfs-cover {
+  position: absolute; left: 50%; top: 50%;
+  width: 1080px; height: 1080px;
+  transform: translate(-50%, -50%);
+  box-shadow: none;
+}
+#leaves { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+#leaves[hidden] { display: none; }
+.leaf { position: absolute; top: -60px; animation: leaffall linear infinite; }
+.leaf-sway { animation: leafsway ease-in-out infinite alternate; opacity: 0.9;
+             filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45)); }
+.leaf-sway svg { display: block; width: 100%; height: auto; }
+@keyframes leaffall { to { transform: translateY(1200px); } }
+@keyframes leafsway {
+  from { transform: translateX(-45px) rotate(-50deg); }
+  to   { transform: translateX(45px) rotate(70deg); }
+}
+
+/* ---------- A Hard Day's Night special (ahdn.js) ---------- */
+#intro.ahdn { display: block; }
+.ahdn-world { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; transform-origin: 0 0; }
+#intro .ahdn-world img { width: 1080px; height: 1080px; box-shadow: none; display: block; }
+.ahdn-board, .ahdn-tile { position: absolute; }
+.ahdn-tile {
+  left: 0; top: 0;
+  background-size: 1080px 1080px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- With the Beatles special (wtb.js) ---------- */
+#intro.wtb { display: block; }
+.wtb-world { position: absolute; left: 0; top: 0; width: 1080px; height: 1080px; transform-origin: 0 0; }
+#intro .wtb-world img { width: 1080px; height: 1080px; box-shadow: none; display: block; }
+#intro img.wtb-fly, .wtb-face {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 50% 50%;
+  box-shadow: none;
+}
+.wtb-face img { display: block; animation: wtbfloat 7s ease-in-out infinite; }
+@keyframes wtbfloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes ppmlean {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-1.6deg); }
+  75%      { transform: rotate(1.6deg); }
+}
+#band[hidden] { display: none; }
+
+/* ---------- the band along the bottom ---------- */
+#band {
+  position: absolute;
+  right: 70px;
+  bottom: -6px;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  z-index: 1;
+}
+#band img {
+  height: 210px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+  animation: bob 2.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+#band img:nth-child(2) { animation-delay: -0.6s; }
+#band img:nth-child(3) { animation-delay: -1.2s; }
+#band img:nth-child(4) { animation-delay: -1.8s; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-14px) rotate(2deg); }
 }
 
 /* ---------- top bar ---------- */
 #topbar {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  padding: 56px 96px 16px;
+  align-items: center;
+  padding: 40px 96px 0;
 }
 
-#title { font-size: 48px; font-weight: 600; }
+#brand { display: flex; align-items: center; gap: 28px; }
 
-#clock { text-align: right; }
-#time  { display: block; font-size: 48px; font-weight: 600; }
-#date  { font-size: 24px; color: #999; }
+#drum {
+  width: 150px;
+  height: 150px;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 55%, transparent));
+  animation: drumspin 30s linear infinite;
+}
+#drum.cover {           /* album cover as the emblem */
+  width: 130px;
+  height: 130px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 4px var(--accent), 0 8px 24px rgba(0, 0, 0, 0.6);
+  filter: none;
+}
+@keyframes drumspin {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
+}
+
+#title {
+  font-size: 78px;
+  line-height: 1.1;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), #fff, var(--accent2), var(--accent));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(3px 4px 0 var(--ink));
+  animation: rainbow 12s linear infinite;
+}
+@keyframes rainbow { to { background-position: 300% 0; } }
+
+#clock {
+  text-align: center;
+  padding: 14px 34px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--dark) 80%, transparent);
+  box-shadow: 0 0 0 4px var(--gold), 0 0 0 9px var(--pink);
+}
+#time  { display: block; font-size: 60px; color: var(--gold); }
+#date  { font-size: 26px; color: color-mix(in srgb, var(--accent2) 40%, #fff); }
 
 /* ---------- rows ---------- */
 #rows {
-  position: relative;
   flex: 1;
   overflow: hidden;
   scroll-behavior: smooth;
+  padding-top: 10px;
 }
 
-.row { padding: 24px 0 8px; }
+.row { padding: 18px 0 0; }
 
 .row h2 {
-  font-size: 28px;
-  font-weight: 500;
-  color: #aaa;
-  padding: 0 96px 8px;
+  font-size: 44px;
+  font-weight: normal;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 var(--ink), 0 0 14px color-mix(in srgb, var(--accent2) 60%, transparent);
+  padding: 0 96px 4px;
 }
 
 .track {
   position: relative;
   display: flex;
-  gap: 32px;
+  gap: 36px;
   overflow: hidden;
-  padding: 20px 96px;
+  padding: 24px 96px 30px;
   scroll-behavior: smooth;
 }
 
@@ -70,21 +313,61 @@ body {
   position: relative;
   flex: 0 0 320px;
   height: 180px;
-  border-radius: 12px;
-  background: #2a2a2a;
+  border-radius: 18px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--dark) 60%, #777), var(--dark));
+  box-shadow: 0 0 0 4px var(--gold-dark), 0 8px 18px rgba(0, 0, 0, 0.45);
   display: flex;
-  align-items: flex-end;
-  padding: 20px 24px;
-  font-size: 30px;
-  font-weight: 500;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 14px 18px;
+  font-size: 32px;
   cursor: pointer;
-  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.2s;
+}
+/* Slide-in when the menu opens. app.js removes .intro afterwards so it never replays. */
+.tile.intro {
+  animation: tilein 0.6s cubic-bezier(.34, 1.56, .64, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.tile.intro.focused {
+  animation: tilein 0.6s cubic-bezier(.34, 1.56, .64, 1) both, glow 1.6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 70ms), 0s;
+}
+.waiting .tile.intro { animation-play-state: paused; }   /* hold until the album intro ends */
+@keyframes tilein {
+  from { opacity: 0; transform: translateY(40px) scale(0.85); }
 }
 
+.tile .logo {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+.tile .logo svg { max-width: 78%; max-height: 100%; height: 100%; }
+.tile .logo svg text { font-family: var(--font); }
+
+.tile .label {
+  font-size: 30px;
+  line-height: 1;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+.tile.dark .label { color: #222; text-shadow: none; }
+.tile.text-logo .label { display: none; }
+.tile.text-logo .logo svg { max-width: 86%; }
+
 .tile.focused {
-  background: #3a3a3a;
-  transform: scale(1.08);
-  box-shadow: 0 0 0 6px #fff;
+  transform: scale(1.12) rotate(-1deg);
+  z-index: 3;
+  animation: glow 1.6s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 6px var(--gold), 0 0 0 12px var(--pink), 0 0 40px 14px color-mix(in srgb, var(--accent) 55%, transparent); }
+  50%      { box-shadow: 0 0 0 6px var(--pink), 0 0 0 12px var(--gold), 0 0 56px 20px color-mix(in srgb, var(--accent2) 55%, transparent); }
 }
 
 /* ---------- toast (PC preview messages) ---------- */
@@ -93,10 +376,12 @@ body {
   left: 50%;
   bottom: 64px;
   transform: translateX(-50%);
-  background: #333;
-  padding: 16px 32px;
-  border-radius: 12px;
-  font-size: 26px;
+  background: color-mix(in srgb, var(--dark) 95%, transparent);
+  box-shadow: 0 0 0 4px var(--gold), 0 0 0 9px var(--pink);
+  padding: 18px 36px;
+  border-radius: 18px;
+  font-size: 32px;
+  z-index: 6;
   max-width: 1700px;
   max-height: 700px;
   overflow: hidden;
@@ -111,27 +396,106 @@ body {
   top: 14px;
   right: 16px;
   font-size: 18px;
-  color: #ffb74d;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 #000;
 }
 
 /* "Installed apps" screen */
 #applist {
   position: absolute;
   inset: 60px 120px;
-  background: #1e1e1e;
-  border-radius: 20px;
+  background: color-mix(in srgb, var(--dark) 97%, transparent);
+  border-radius: 24px;
   padding: 32px 48px;
-  box-shadow: 0 0 0 4px #333;
+  box-shadow: 0 0 0 5px var(--gold), 0 0 0 11px var(--pink);
   z-index: 5;
 }
-#applist h2 { margin: 0 0 20px; font-size: 32px; font-weight: 600; }
+#applist h2 { margin: 0 0 20px; font-size: 44px; font-weight: normal; color: var(--gold); }
 .applist-row {
   display: flex;
   justify-content: space-between;
   padding: 12px 20px;
   border-radius: 10px;
-  font-size: 28px;
+  font-size: 34px;
 }
-.applist-row .pkg { color: #9aa0a6; font-family: monospace; font-size: 24px; }
-.applist-row.sel { background: #eee; color: #111; }
-.applist-row.sel .pkg { color: #444; }
+.applist-row .pkg { color: color-mix(in srgb, var(--accent2) 50%, #fff); font-size: 28px; }
+.applist-row.sel { background: var(--gold); color: var(--ink); }
+.applist-row.sel .pkg { color: var(--dark); opacity: 0.75; }
+
+/* ---------- shared by the later album intros (fab.js) ---------- */
+#intro.fab { display: block; }
+#intro img.fab-abs, #intro .fab-abs { box-shadow: none; }
+#intro img.fab-cover { box-shadow: 0 0 80px rgba(0, 0, 0, 0.8); }
+.fab-layer { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.fab-layer.front { z-index: 4; }
+.fab-layer[hidden] { display: none; }
+.fab-layer img { position: absolute; left: 0; top: 0; }
+
+/* Rubber Soul (rs.js) */
+.rs-float img { width: 100%; height: 100%; transform-origin: 50% 100%;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); animation: rsfloat 3.6s ease-in-out infinite; }
+@keyframes rsfloat {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  20%      { transform: translateY(-18px) scale(0.95, 1.06); }
+  45%      { transform: translateY(0) scale(1.07, 0.92); }
+  60%      { transform: translateY(-6px) scale(0.98, 1.02); }
+  75%      { transform: translateY(0) scale(1.02, 0.98); }
+}
+
+/* Revolver (rev.js) */
+.rev-page { background: #fff; }
+.rev-disc { position: absolute; left: 0; top: 0; border-radius: 50%;
+  background: radial-gradient(circle, #222 0 3%, transparent 3.5%),
+              repeating-radial-gradient(circle, #111 0 2px, #1d1d1d 2px 4px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.7), 0 0 0 3px rgba(255,255,255,.55), inset 0 0 40px rgba(255,255,255,.12);
+  animation: revspin 4s linear infinite; }
+#revband img.rev-label { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #000; }
+@keyframes revspin { to { transform: rotate(360deg); } }
+
+/* Sgt. Pepper (sgt.js) */
+.sgt-strip { background-image: url(albums/sgt-pepper.jpg); background-size: 1080px 1080px; transform-origin: 50% 100%; }
+.sgt-stand img { width: 100%; height: 100%; transform-origin: 50% 100%;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); animation: helpidle 5s ease-in-out infinite; }
+
+/* Magical Mystery Tour (mmt.js) */
+.mmt-star { position: absolute; left: 0; top: 0;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.mmt-twinkle { animation: mmttwinkle 3s ease-in-out infinite; }
+@keyframes mmttwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6) rotate(0deg); }
+  50%      { opacity: 1;    transform: scale(1.1) rotate(36deg); }
+}
+
+/* The White Album (white.js) */
+.white-page { background: #fff; }
+.white-text { background-image: url(albums/white-album.jpg); background-size: 1080px 1080px; }
+.white-cursor { background: #444; }
+.white-cursor.blink { animation: whiteblink 1s steps(1) infinite; }
+@keyframes whiteblink { 50% { opacity: 0; } }
+.white-num { font-size: 22px; color: #6a6a6a; white-space: nowrap; letter-spacing: 2px; }
+.white-num.big { font-size: 30px; transform-origin: 50% 50%; }
+.white-card { background: #fff; border-radius: 10px; box-shadow: 0 8px 26px rgba(0,0,0,.55); }
+
+/* Yellow Submarine (ys.js) */
+.ys-backdrop { background: #000; }
+.ys-bg { background: radial-gradient(ellipse at 50% 55%, #3a9fd0 0%, #1a5a86 45%, #0a2338 100%); }
+#albumbg img.ys-bgsub { filter: drop-shadow(0 20px 30px rgba(0,0,0,.45)); animation: ysbob 6s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes ysbob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-22px) rotate(1.5deg); } }
+.ys-port { filter: drop-shadow(0 6px 12px rgba(0,0,0,.5)); animation: ysfloat 7s ease-in-out infinite; }
+@keyframes ysfloat {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  33%      { transform: translate(10px, -16px) rotate(3deg); }
+  66%      { transform: translate(-8px, -6px) rotate(-1deg); }
+}
+
+/* Let It Be (lib.js) */
+.lib-frame { background-image: url(albums/let-it-be.jpg); background-repeat: no-repeat; border-radius: 3px; }
+.lib-strip { position: absolute; left: 0; top: 0; background: #141414;
+  box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.lib-strip::before, .lib-strip::after { content: ""; position: absolute; left: 0; right: 0;
+  height: var(--hole); top: calc(var(--hole) * 0.9);
+  background: repeating-linear-gradient(90deg, transparent 0 calc(var(--hole) * 0.8),
+              #d9d2c0 calc(var(--hole) * 0.8) calc(var(--hole) * 2.1), transparent calc(var(--hole) * 2.1) calc(var(--hole) * 2.9)); }
+.lib-strip::after { top: auto; bottom: calc(var(--hole) * 0.9); }
+.lib-scroll { animation: libscroll 45s linear infinite; opacity: 0.92; }
+@keyframes libscroll { from { transform: translateX(0); } to { transform: translateX(var(--set)); } }

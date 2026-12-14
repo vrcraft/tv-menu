@@ -1,2 +1,5 @@
 # Build leftovers (TVMenu.apk itself is kept so the box can download it)
 android/build/
+
+# Local helper scripts and previews (they have PC paths in them; the menu does not need them)
+tools/

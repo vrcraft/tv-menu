@@ -4,6 +4,7 @@
 //   app: "package.name"   opens an installed Android app
 //   url: "https://..."    opens a web page in the box's browser
 //   settings: true        opens the Android TV settings
+//   shuffle: true         switches to the next album in release order (plays its intro)
 //   appList: true         shows every installed app and its package name
 //   googleHome: true      opens Google TV's own home screen (Home goes back to
 //                         this menu once you open another app)
@@ -15,7 +16,7 @@
 // against what's really installed once the onn box is here.
 
 window.MENU = {
-  title: "Home",
+  title: "The Beatles TV",   // each album in albums.js sets its own title
 
   rows: [
     {
@@ -35,6 +36,7 @@ window.MENU = {
         { label: "Settings",          settings: true },
         { label: "Google TV Home",    googleHome: true },
         { label: "Installed apps",    appList: true },
+        { label: "Next album",        shuffle: true },
         // Home button setup / Update app tiles removed: the Home helper is set up
         // over the cable (adb), and app updates go over the cable too. See README notes.
       ],
