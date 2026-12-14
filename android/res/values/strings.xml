@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Menu</string>
+    <!-- Where the menu is loaded from (GitHub Pages). Empty = use the copy bundled in the app. -->
+    <string name="menu_url">https://vrcraft.github.io/tv-menu/</string>
+</resources>

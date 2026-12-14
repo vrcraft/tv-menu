@@ -1,0 +1,33 @@
+// What's on the menu. Add, remove or reorder rows and tiles here.
+//
+// Each tile has a label and ONE action:
+//   app: "package.name"   opens an installed Android app
+//   url: "https://..."    opens a web page in the box's browser
+//   settings: true        opens the Android TV settings
+//
+// The app package names are the usual Google TV ones. They get checked
+// against what's really installed once the onn box is here.
+
+window.MENU = {
+  title: "Home",
+
+  rows: [
+    {
+      title: "Apps",
+      tiles: [
+        { label: "YouTube",     app: "com.google.android.youtube.tv" },
+        { label: "Netflix",     app: "com.netflix.ninja" },
+        { label: "Disney+",     app: "com.disney.disneyplus" },
+        { label: "Prime Video", app: "com.amazon.amazonvideo.livingroom" },
+        { label: "Max",         app: "com.wbd.stream" },
+        { label: "Spotify",     app: "com.spotify.tv.android" },
+      ],
+    },
+    {
+      title: "System",
+      tiles: [
+        { label: "Settings", settings: true },
+      ],
+    },
+  ],
+};

@@ -1,0 +1,2 @@
+# Build leftovers (TVMenu.apk itself is kept so the box can download it)
+android/build/

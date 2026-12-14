@@ -1,0 +1,99 @@
+/* Plain base look. All sizes are for a 1920x1080 screen; app.js scales it to fit. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+}
+
+body {
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #eee;
+}
+
+#stage {
+  position: absolute;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: 0 0;
+  background: #141414;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- top bar ---------- */
+#topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 56px 96px 16px;
+}
+
+#title { font-size: 48px; font-weight: 600; }
+
+#clock { text-align: right; }
+#time  { display: block; font-size: 48px; font-weight: 600; }
+#date  { font-size: 24px; color: #999; }
+
+/* ---------- rows ---------- */
+#rows {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+.row { padding: 24px 0 8px; }
+
+.row h2 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #aaa;
+  padding: 0 96px 8px;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  gap: 32px;
+  overflow: hidden;
+  padding: 20px 96px;
+  scroll-behavior: smooth;
+}
+
+/* ---------- tiles ---------- */
+.tile {
+  flex: 0 0 320px;
+  height: 180px;
+  border-radius: 12px;
+  background: #2a2a2a;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px 24px;
+  font-size: 30px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+.tile.focused {
+  background: #3a3a3a;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 6px #fff;
+}
+
+/* ---------- toast (PC preview messages) ---------- */
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  background: #333;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 26px;
+}
