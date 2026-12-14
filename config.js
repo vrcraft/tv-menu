@@ -33,8 +33,8 @@ window.MENU = {
       tiles: [
         { label: "Settings",          settings: true },
         { label: "Google TV Home",    googleHome: true },
-        { label: "Home button setup", homeSetup: true },
-        { label: "Update app",        update: true },
+        // Home button setup / Update app tiles removed: the Home helper is set up
+        // over the cable (adb), and app updates go over the cable too. See README notes.
       ],
     },
   ],
