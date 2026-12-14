@@ -29,7 +29,8 @@ Get-ChildItem $menu -File | Where-Object { $_.Extension -in ".html", ".js", ".cs
     Copy-Item -Destination "$build\assets\menu"
 
 # 2. Resources + manifest
-$version = [int](Get-Date -Format "yyMMddHH")
+# Always goes up, one per minute (must stay above the first builds, which used yyMMddHH = 26121322)
+$version = 30000000 + [int]((Get-Date) - [datetime]"2026-01-01").TotalMinutes
 Run "$bt\aapt2.exe" compile --dir "$here\res" -o "$build\res.zip"
 Run "$bt\aapt2.exe" link -o "$build\base.apk" -I $jar --manifest "$here\AndroidManifest.xml" `
     --java "$build\gen" --min-sdk-version 26 --target-sdk-version 34 `

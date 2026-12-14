@@ -1,0 +1,101 @@
+package com.tvmenu.home;
+
+import android.accessibilityservice.AccessibilityService;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.os.SystemClock;
+import android.provider.Settings;
+import android.view.accessibility.AccessibilityEvent;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Makes the Home button open the TV menu.
+ *
+ * Google TV doesn't let a sideloaded app replace its home screen, so this
+ * accessibility service watches for Google's home screen to appear and
+ * immediately brings the menu up instead. (That's why Google's screen can
+ * flash for a moment first.)
+ *
+ * The "Google TV Home" tile in the menu pauses this until you open some
+ * other app, so you can still reach Google's own screens on purpose.
+ */
+public class HomeRedirectService extends AccessibilityService {
+
+    /** Set by the "Google TV Home" tile; cleared once another app opens. */
+    static volatile boolean paused = false;
+
+    private Set<String> launchers = new HashSet<>();
+    private long lastLaunch;
+
+    @Override
+    protected void onServiceConnected() {
+        launchers = otherHomePackages(this);
+    }
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent e) {
+        if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
+        CharSequence cs = e.getPackageName();
+        if (cs == null) return;
+        String pkg = cs.toString();
+        if (pkg.equals(getPackageName())) return;
+
+        if (launchers.contains(pkg)) {
+            if (paused) return;
+            long now = SystemClock.elapsedRealtime();
+            if (now - lastLaunch < 1000) return; // don't fight in a loop
+            lastLaunch = now;
+            Intent i = new Intent(this, MainActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                    .putExtra(MainActivity.EXTRA_FROM_HOME, true);
+            startActivity(i);
+        } else if (!pkg.equals("com.android.systemui") && !pkg.equals("android")) {
+            paused = false; // you went into some other app: Home goes to the menu again
+        }
+    }
+
+    @Override
+    public void onInterrupt() { }
+
+    /** Packages of the other home screens on the box (Google TV's launcher). */
+    static Set<String> otherHomePackages(Context c) {
+        Set<String> out = new HashSet<>();
+        Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+        List<ResolveInfo> list = c.getPackageManager()
+                .queryIntentActivities(home, PackageManager.MATCH_ALL);
+        for (ResolveInfo r : list) {
+            String p = r.activityInfo.packageName;
+            if (!p.equals(c.getPackageName()) && !p.equals("com.android.tv.settings")) out.add(p);
+        }
+        return out;
+    }
+
+    /** The other launcher's home screen, to open it on purpose. Prefers Google TV's. */
+    static ComponentName googleHome(Context c) {
+        Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+        List<ResolveInfo> list = c.getPackageManager()
+                .queryIntentActivities(home, PackageManager.MATCH_ALL);
+        ComponentName fallback = null;
+        for (ResolveInfo r : list) {
+            String p = r.activityInfo.packageName;
+            if (p.equals(c.getPackageName()) || p.equals("com.android.tv.settings")) continue;
+            ComponentName cn = new ComponentName(p, r.activityInfo.name);
+            if (p.contains("launcherx") || p.contains("tvlauncher")) return cn;
+            if (fallback == null) fallback = cn;
+        }
+        return fallback;
+    }
+
+    /** Whether the user has turned this service on in Accessibility settings. */
+    static boolean isEnabled(Context c) {
+        String on = Settings.Secure.getString(c.getContentResolver(),
+                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);
+        return on != null && on.contains(c.getPackageName() + "/");
+    }
+}

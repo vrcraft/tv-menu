@@ -3,4 +3,6 @@
     <string name="app_name">TV Menu</string>
     <!-- Where the menu is loaded from (GitHub Pages). Empty = use the copy bundled in the app. -->
     <string name="menu_url">https://vrcraft.github.io/tv-menu/</string>
+    <string name="home_redirect_name">TV Menu Home button</string>
+    <string name="home_redirect_desc">Opens your TV Menu whenever the Home button brings up Google TV\'s home screen. It only sees which app is on screen, never what\'s in it.</string>
 </resources>

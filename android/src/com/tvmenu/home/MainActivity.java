@@ -19,7 +19,13 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import android.content.ComponentName;
+import android.content.pm.ResolveInfo;
+
+import org.json.JSONArray;
 import org.json.JSONObject;
+
+import java.util.List;
 
 /**
  * Full-screen WebView that shows the TV menu.
@@ -32,6 +38,7 @@ import org.json.JSONObject;
  */
 public class MainActivity extends Activity {
 
+    static final String EXTRA_FROM_HOME = "fromHome";
     private static final String BUNDLED = "file:///android_asset/menu/index.html";
     // Re-check for menu updates when coming back to the menu after this long.
     private static final long REFRESH_AFTER_MS = 5 * 60 * 1000;
@@ -198,6 +205,53 @@ public class MainActivity extends Activity {
             PackageManager pm = a.getPackageManager();
             return pm.getLeanbackLaunchIntentForPackage(pkg) != null
                     || pm.getLaunchIntentForPackage(pkg) != null;
+        }
+
+        /** Opens Google TV's own home screen, and lets it stay until another app opens. */
+        @JavascriptInterface
+        public void openGoogleHome() {
+            ComponentName cn = HomeRedirectService.googleHome(a);
+            if (cn == null) {
+                a.toast("Couldn't find Google TV's home screen");
+                return;
+            }
+            HomeRedirectService.paused = true;
+            Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setComponent(cn);
+            a.start(i, "Couldn't open Google TV's home screen");
+        }
+
+        /** Opens Settings > Accessibility, where the Home button helper is turned on. */
+        @JavascriptInterface
+        public void openAccessibilitySettings() {
+            a.start(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS), "Couldn't open Accessibility settings");
+        }
+
+        @JavascriptInterface
+        public boolean homeButtonEnabled() {
+            return HomeRedirectService.isEnabled(a);
+        }
+
+        /** Every app on the box that shows up on a TV home screen: [{label, pkg}], sorted by name. */
+        @JavascriptInterface
+        public String listApps() {
+            PackageManager pm = a.getPackageManager();
+            Intent q = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LEANBACK_LAUNCHER);
+            List<ResolveInfo> list = pm.queryIntentActivities(q, 0);
+            java.util.TreeMap<String, String> sorted = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+            for (ResolveInfo r : list) {
+                String pkg = r.activityInfo.packageName;
+                if (pkg.equals(a.getPackageName())) continue;
+                sorted.put(String.valueOf(r.loadLabel(pm)) + "\u0000" + pkg, pkg);
+            }
+            JSONArray out = new JSONArray();
+            for (java.util.Map.Entry<String, String> en : sorted.entrySet()) {
+                try {
+                    out.put(new JSONObject()
+                            .put("label", en.getKey().substring(0, en.getKey().indexOf('\u0000')))
+                            .put("pkg", en.getValue()));
+                } catch (org.json.JSONException ignored) { }
+            }
+            return out.toString();
         }
 
         @JavascriptInterface

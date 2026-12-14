@@ -4,6 +4,10 @@
 //   app: "package.name"   opens an installed Android app
 //   url: "https://..."    opens a web page in the box's browser
 //   settings: true        opens the Android TV settings
+//   googleHome: true      opens Google TV's own home screen (Home goes back to
+//                         this menu once you open another app)
+//   homeSetup: true       opens Settings > Accessibility to turn on the Home
+//                         button helper ("TV Menu Home button")
 //
 // The app package names are the usual Google TV ones. They get checked
 // against what's really installed once the onn box is here.
@@ -26,7 +30,9 @@ window.MENU = {
     {
       title: "System",
       tiles: [
-        { label: "Settings", settings: true },
+        { label: "Settings",          settings: true },
+        { label: "Google TV Home",    googleHome: true },
+        { label: "Home button setup", homeSetup: true },
       ],
     },
   ],
