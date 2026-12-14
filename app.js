@@ -142,30 +142,12 @@
     stage.style.transform = `scale(${s})`;
     stage.style.left = `${(w - STAGE_W * s) / 2}px`;
     stage.style.top = `${(h - STAGE_H * s) / 2}px`;
-    debugInfo(w, h, s);
   }
   addEventListener("resize", fit);
   addEventListener("load", fit);
   setTimeout(fit, 300);
   setTimeout(fit, 1500);
   fit();
-
-  // TEMPORARY: on the box, show screen-size numbers in a corner so we can
-  // see what the TV reports. Remove once the scaling is confirmed right.
-  function debugInfo(w, h, s) {
-    if (!window.TV || !TV.onBox) return;
-    let el = document.getElementById("debug");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "debug";
-      el.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99;font:14px monospace;" +
-        "color:#ff0;background:rgba(0,0,0,.7);padding:4px 8px;border-radius:4px";
-      document.body.appendChild(el);
-    }
-    el.textContent = `inner ${innerWidth}x${innerHeight} | client ${document.documentElement.clientWidth}x` +
-      `${document.documentElement.clientHeight} | screen ${screen.width}x${screen.height} | ` +
-      `dpr ${devicePixelRatio} | scale ${s.toFixed(3)}`;
-  }
 
   // Used by the on-screen test remote (remote.js).
   window.Menu = { home: back, toast };
