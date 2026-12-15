@@ -69,6 +69,17 @@ const LOGOS = {
             `<rect x="${16 + c * 25}" y="${16 + r * 25}" width="18" height="18" rx="5"/>`).join("")).join("")}
           </g></svg>`,
   },
+  peely: {
+    bg: "linear-gradient(145deg, #c8102e, #5a0612)",
+    svg: `<svg viewBox="0 0 100 100">
+          <rect x="47" y="0" width="6" height="26" fill="#cfd3da"/>
+          <path d="M30 26 h40 v10 q0 6 -6 6 h-28 q-6 0 -6 -6z" fill="#fff" stroke="#222" stroke-width="2"/>
+          <path d="M34 42 q-4 10 2 16 M66 42 q4 10 -2 16" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+          <rect x="30" y="60" width="40" height="30" rx="3" fill="#2a9d4b"/>
+          <rect x="47" y="60" width="6" height="30" fill="#ffd60a"/>
+          <rect x="30" y="70" width="40" height="5" fill="#ffd60a"/>
+          <path d="M50 60 q-12 -10 -6 -14 q6 -2 6 14 q0 -16 6 -14 q6 4 -6 14z" fill="#ffd60a"/></svg>`,
+  },
   shuffle: {
     bg: "linear-gradient(145deg, #ff4fa3, #ffb03a)",
     svg: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#111"/>
@@ -80,6 +91,7 @@ const LOGOS = {
 
 function logoFor(tile) {
   if (tile.app && LOGOS[tile.app]) return LOGOS[tile.app];
+  if (tile.logo && LOGOS[tile.logo]) return LOGOS[tile.logo];
   for (const key of ["settings", "googleHome", "appList", "shuffle"]) if (tile[key]) return LOGOS[key];
   return null;
 }

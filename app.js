@@ -116,6 +116,7 @@
 
   function activate() {
     const tile = rows[focus.row].tiles[focus.col];
+    if (tile.page) { location.href = tile.page; return; }
     if (tile.appList) { openAppList(); return; }
     if (tile.shuffle) { if (window.Profile) Profile.shuffle(); return; }
     const msg = TV.run(tile);

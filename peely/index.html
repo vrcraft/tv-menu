@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEELY Secret Santa: The Claw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pacifico&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- theater -->
+  <div id="backdrop"></div>
+  <canvas id="snow" width="1920" height="1080"></canvas>
+  <div id="floor"></div>
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div id="valance"><div class="lights"></div></div>
+
+  <!-- the screen that drops down -->
+  <div id="screen">
+    <i class="cable l"></i><i class="cable r"></i>
+    <div id="screenIn"></div>
+  </div>
+
+  <!-- everyone -->
+  <div id="crowd"></div>
+
+  <!-- the claw -->
+  <div id="claw">
+    <div class="rod"></div>
+    <div class="wrist"></div>
+    <div id="held"></div>
+    <svg class="glove" viewBox="0 0 160 180" aria-hidden="true">
+      <g stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff">
+        <g class="fingers">
+          <rect class="f f1" x="20" y="96" width="28" height="56" rx="14"/>
+          <rect class="f f2" x="48" y="100" width="28" height="62" rx="14"/>
+          <rect class="f f3" x="84" y="100" width="28" height="62" rx="14"/>
+          <rect class="f f4" x="112" y="96" width="28" height="56" rx="14"/>
+        </g>
+        <path d="M22 40 Q18 120 40 124 L120 124 Q142 120 138 40 Z"/>
+        <path d="M14 8 Q80 -4 146 8 L146 44 Q80 34 14 44 Z" fill="#f3f3f3"/>
+        <path d="M14 26 Q80 16 146 26" fill="none" stroke-width="3"/>
+        <path d="M58 64 L58 96 M80 62 L80 98 M102 64 L102 96" fill="none" stroke-width="4"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="fx"></div>
+
+  <!-- intro -->
+  <div id="intro">
+    <div class="intro-wrap">
+      <div class="peely">
+        <span>P</span><span>E</span><span>E</span><span>L</span><span>Y
+          <svg class="hat" viewBox="0 0 100 90" aria-hidden="true">
+            <path d="M8 66 C 14 22, 52 -2, 84 30 C 66 22, 50 34, 40 46 C 30 56, 20 62, 8 66 Z" fill="#e50914"/>
+            <path d="M8 66 C 14 22, 52 -2, 84 30 C 76 26, 70 26, 64 28 C 46 8, 20 30, 8 66Z" fill="#ff4a4a" opacity=".55"/>
+            <rect x="2" y="60" width="74" height="18" rx="9" fill="#fff" transform="rotate(-14 40 70)"/>
+            <circle cx="88" cy="30" r="10" fill="#fff"/>
+          </svg>
+        </span>
+      </div>
+      <span class="secret">Secret Santa</span>
+      <div class="year"><i class="ln l"></i><b>’26</b><i class="ln r"></i></div>
+    </div>
+    <div class="tap">click anywhere to start</div>
+  </div>
+
+  <button id="music" title="Music on/off (M)">♪ music on</button>
+  <button id="reset" title="Start over">↺ reset</button>
+  <audio id="song" src="music/wonderful-christmastime-instrumental.mp3" loop preload="auto"></audio>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

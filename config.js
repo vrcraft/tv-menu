@@ -11,6 +11,8 @@
 //   homeSetup: true       opens Settings > Accessibility to turn on the Home
 //                         button helper ("TV Menu Home button")
 //   update: true          downloads and installs the newest TV Menu app
+//   page: "folder/index.html"  opens a page that lives next to the menu (Back returns here)
+//   logo: "name"          uses that drawing from logos.js
 //
 // The app package names are the usual Google TV ones. They get checked
 // against what's really installed once the onn box is here.
@@ -22,6 +24,7 @@ window.MENU = {
     {
       title: "Apps",
       tiles: [
+        { label: "Peely Claw",  page: "peely/index.html", logo: "peely" },
         { label: "YouTube",     app: "com.google.android.youtube.tv" },
         { label: "Netflix",     app: "com.netflix.ninja" },
         { label: "Disney+",     app: "com.disney.disneyplus" },

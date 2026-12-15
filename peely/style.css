@@ -1,0 +1,237 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body{font-family:'Poppins',system-ui,sans-serif;color:#f6f3ee;cursor:pointer;user-select:none}
+
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+
+/* ---------- theater ---------- */
+#backdrop{position:absolute;inset:0;
+  background:
+    radial-gradient(700px 520px at 50% 40%, rgba(255,214,10,.14), transparent 70%),
+    radial-gradient(1100px 700px at 50% 0%, rgba(255,32,32,.28), transparent 65%),
+    linear-gradient(#170309,#0a0c12 70%)}
+#snow{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+#floor{position:absolute;left:0;right:0;bottom:0;height:250px;
+  background:
+    linear-gradient(rgba(0,0,0,.55),transparent 40%),
+    repeating-linear-gradient(90deg,transparent 0 158px,rgba(0,0,0,.35) 158px 160px),
+    linear-gradient(#7a4a24,#4a2a12);
+  box-shadow:0 -6px 0 #2b170a inset}
+#floor::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px;background:linear-gradient(#c0322f,#7d1412)}
+.curtain{position:absolute;top:0;bottom:200px;width:250px;z-index:2;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,0,0,.42) 0 10px,transparent 30px 40px,rgba(255,255,255,.08) 48px,rgba(0,0,0,.42) 62px),
+    linear-gradient(#a3121f,#6d0a14);
+  box-shadow:0 0 50px rgba(0,0,0,.8)}
+.curtain.left{left:0;border-bottom-right-radius:120px 60px}
+.curtain.right{right:0;border-bottom-left-radius:120px 60px}
+#valance{position:absolute;left:0;right:0;top:0;height:92px;z-index:3;
+  background:
+    radial-gradient(60px 46px at 60px 0,#b3121f 98%,transparent) 0 46px/120px 46px repeat-x,
+    repeating-linear-gradient(90deg,rgba(0,0,0,.3) 0 8px,transparent 8px 40px),
+    linear-gradient(#c4162a,#8d0d18);
+  background-repeat:repeat-x,repeat,repeat;background-size:120px 46px,auto,100% 46px;background-position:0 46px,0 0,0 0}
+.lights{position:absolute;left:0;right:0;top:30px;height:18px;
+  background:radial-gradient(circle,#ffd60a 0 5px,transparent 6px) 0 0/60px 18px,
+             radial-gradient(circle,#3ddc84 0 5px,transparent 6px) 20px 0/60px 18px,
+             radial-gradient(circle,#4dc3ff 0 5px,transparent 6px) 40px 0/60px 18px;
+  filter:drop-shadow(0 0 6px #fff);animation:twinkle 1.6s steps(2) infinite}
+@keyframes twinkle{50%{opacity:.55}}
+
+/* ---------- the screen ---------- */
+#screen{position:absolute;left:410px;top:120px;width:1100px;height:540px;z-index:4;
+  transform:translateY(-760px);
+  border-radius:26px;padding:16px;
+  background:linear-gradient(#2a2d38,#14161d);
+  box-shadow:0 0 0 6px #ffd60a,0 0 40px rgba(255,214,10,.45),0 30px 60px rgba(0,0,0,.7)}
+#screen.down{animation:drop 1.1s cubic-bezier(.3,1.35,.5,1) forwards}
+@keyframes drop{from{transform:translateY(-760px)}to{transform:none}}
+.cable{position:absolute;top:-400px;width:6px;height:400px;background:linear-gradient(90deg,#555,#bbb,#555)}
+.cable.l{left:120px}.cable.r{right:120px}
+#screenIn{position:relative;width:100%;height:100%;border-radius:14px;overflow:hidden;
+  background:radial-gradient(800px 400px at 50% 30%,#232a3d,#0b0d14);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.scr{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:scrIn .45s ease both}
+@keyframes scrIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.startTxt{font-family:'Pacifico',cursive;font-size:150px;line-height:1.2;color:#ff2a2a;
+  text-shadow:0 0 .2em rgba(255,32,32,.8),0 0 .6em rgba(255,32,32,.4);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.remain{font-size:30px;font-weight:700;color:#cfd3df;margin-top:10px}
+.remain b{color:#ffd60a}
+.sub{font-size:24px;color:#cfd3df;margin-top:6px;animation:scrIn .5s .75s both}
+.hint{font-size:20px;color:#8d93a5;margin-top:18px;letter-spacing:.14em;text-transform:uppercase}
+.who{font-family:'Anton',Impact,sans-serif;font-size:96px;letter-spacing:.04em;color:#ffd60a;
+  text-shadow:0 0 30px rgba(255,214,10,.5)}
+.who i{font-style:normal;display:inline-block;animation:dot 1s infinite}
+.who i:nth-child(2){animation-delay:.2s}.who i:nth-child(3){animation-delay:.4s}
+@keyframes dot{50%{transform:translateY(-22px)}}
+.chosenLbl{font-size:22px;font-weight:800;letter-spacing:.3em;color:#ff5a5a;text-transform:uppercase}
+.pfp{width:150px;height:150px;border-radius:50%;object-fit:cover;margin:10px 0 4px;
+  border:7px solid #ffd60a;box-shadow:0 0 40px rgba(255,214,10,.6);animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-20deg)}to{transform:none}}
+.bigName{font-family:'Anton',Impact,sans-serif;font-size:96px;line-height:1;color:#ffd60a;letter-spacing:.03em;
+  text-shadow:0 0 30px rgba(255,214,10,.55),0 6px 0 #9a7400;animation:pop .6s .15s cubic-bezier(.2,1.5,.4,1) both}
+.line{font-size:32px;font-weight:700;margin-top:8px;animation:scrIn .5s .5s both}
+.line b{color:#3ddc84}
+.next{margin-top:14px;font-size:22px;font-weight:800;letter-spacing:.2em;color:#0a0c12;background:#ffd60a;
+  border-radius:999px;padding:10px 30px;animation:scrIn .5s 1s both}
+.done1{font-family:'Anton',Impact,sans-serif;font-size:120px;color:#ffd60a;text-shadow:0 0 30px rgba(255,214,10,.5)}
+.again{opacity:0;animation:fadeHint 1s 4s forwards}
+@keyframes fadeHint{to{opacity:1}}
+.done2{font-family:'Pacifico',cursive;font-size:64px;color:#ff2a2a;text-shadow:0 0 20px rgba(255,32,32,.6);margin-top:6px}
+
+/* ---------- the crowd ---------- */
+#crowd{position:absolute;inset:0;z-index:5;pointer-events:none}
+.av{position:absolute;bottom:34px;width:140px;height:320px;transition:left .9s cubic-bezier(.4,1.3,.5,1)}
+.av.enter{animation:enter .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes enter{from{transform:translateY(420px)}to{transform:none}}
+.bob{position:absolute;left:0;top:0;width:140px;animation:jump var(--d,1s) ease-in-out var(--dl,0s) infinite}
+@keyframes jump{
+  0%,100%{transform:translateY(0) scaleY(1)}
+  12%{transform:translateY(0) scale(1.06,.92)}
+  45%{transform:translateY(-58px) scale(.97,1.04) rotate(var(--r,3deg))}
+  80%{transform:translateY(0) scale(1.05,.94)}}
+.tag{height:30px;margin:0 auto 8px;width:max-content;padding:0 12px;border-radius:8px;background:rgba(10,12,18,.88);
+  font-family:'Anton',Impact,sans-serif;font-size:19px;line-height:30px;letter-spacing:.08em;color:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.head{position:relative;width:96px;height:96px;margin:0 auto;background:#5b3a1e;border:4px solid #2a1b0e;overflow:hidden;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.head img{width:100%;height:100%;object-fit:cover;display:block}
+.body{position:relative;width:86px;height:92px;margin:0 auto;border-radius:4px}
+.arm{position:absolute;top:2px;width:26px;height:82px;transform-origin:13px 10px;border-radius:4px;
+  animation:wave var(--wd,.9s) ease-in-out infinite alternate}
+.arm.l{left:-24px;--a1:150deg;--a2:200deg}
+.arm.r{right:-24px;--a1:-150deg;--a2:-200deg}
+.arm::after{content:"";position:absolute;left:1px;bottom:-14px;width:24px;height:20px;background:#f1c27d;border-radius:4px}
+@keyframes wave{from{transform:rotate(var(--a1))}to{transform:rotate(var(--a2))}}
+.legs{display:flex;justify-content:center;gap:4px}
+.leg{width:38px;height:74px;border-radius:0 0 4px 4px;box-shadow:inset 0 -14px 0 #f4f4f4}
+.held .bob,.thrown .bob{animation:none}
+.held .tag,.thrown .tag{visibility:hidden}
+.held .arm{animation:flail .35s ease-in-out infinite alternate}
+.held .arm.l{--a1:120deg;--a2:200deg}.held .arm.r{--a1:-120deg;--a2:-200deg}
+.held .leg{animation:kick .3s ease-in-out infinite alternate}
+.held .leg:last-child{animation-delay:.15s}
+@keyframes flail{from{transform:rotate(var(--a1))}to{transform:rotate(var(--a2))}}
+@keyframes kick{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.av.chosen .bob{animation:shake .12s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+
+/* outfits (close to the video, not exact) */
+.pj-Aiden{background:
+  repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,224,130,.55) 14px 16px,transparent 16px 24px),
+  repeating-linear-gradient(0deg,rgba(0,90,40,.6) 0 9px,transparent 9px 24px),
+  repeating-linear-gradient(90deg,rgba(0,90,40,.6) 0 9px,transparent 9px 24px),#b3192b}
+.pj-Fisher{background:
+  radial-gradient(circle,#c8743a 0 6px,transparent 7px) 0 0/32px 32px,
+  radial-gradient(circle,#e8c48a 0 3px,transparent 4px) 16px 16px/32px 32px,#1f2f5c}
+.pj-Nate{background:
+  radial-gradient(circle,#fff 0 4px,transparent 5px) 0 0/28px 28px,
+  radial-gradient(circle,#fff 0 2px,transparent 3px) 14px 14px/28px 28px,#1f8a3b}
+.pj-Bobby{background:repeating-linear-gradient(45deg,#d7263d 0 13px,#fff 13px 26px)}
+.pj-Tucker{background:
+  radial-gradient(circle,#ff4d4d 0 4px,transparent 5px) 0 0/30px 30px,
+  radial-gradient(circle,#4dd2ff 0 4px,transparent 5px) 15px 9px/30px 30px,
+  radial-gradient(circle,#ffd84d 0 4px,transparent 5px) 7px 19px/30px 30px,
+  radial-gradient(circle,#5dff7a 0 4px,transparent 5px) 22px 24px/30px 30px,#121212}
+.pj-Jordan{background:
+  linear-gradient(135deg,rgba(255,255,255,.85) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(225deg,rgba(255,255,255,.85) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(315deg,rgba(255,255,255,.85) 25%,transparent 25%) 0 0/22px 22px,
+  linear-gradient(45deg,rgba(255,255,255,.85) 25%,transparent 25%) 0 0/22px 22px,#8b1a2b}
+.pj-Aaron{background:
+  radial-gradient(circle,#fff 0 4px,transparent 5px) 9px 9px/20px 20px,
+  radial-gradient(circle,#1d3557 0 2px,transparent 3px) 0 0/20px 20px,#6cb4ee}
+.pj-Colton{background:
+  linear-gradient(90deg,rgba(0,0,0,.6) 50%,transparent 50%) 0 0/34px 34px,
+  linear-gradient(rgba(0,0,0,.6) 50%,transparent 50%) 0 0/34px 34px,#c1121f}
+.pj-Aydan{background:conic-gradient(from 150deg at 50% 22%,#1f7a3a 0 60deg,transparent 0) 0 0/28px 32px,#f4f4ee}
+.pj-Brandon{background:
+  radial-gradient(circle,#c68642 0 6px,transparent 7px) 0 0/32px 32px,
+  radial-gradient(circle,#fff 0 2px,transparent 3px) 16px 16px/32px 32px,#b3001b}
+
+/* ---------- the claw ---------- */
+#claw{position:absolute;left:0;top:0;width:0;height:0;z-index:8;transform:translate(960px,-700px)}
+#claw .rod{position:absolute;left:-21px;bottom:132px;width:42px;height:1500px;border-radius:8px;
+  background:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.45) 0 6px,transparent 6px 150px),
+    linear-gradient(90deg,#4b5563,#e5e7eb 38%,#9ca3af 62%,#374151);
+  box-shadow:0 0 18px rgba(0,0,0,.6)}
+#claw .wrist{position:absolute;left:-34px;top:-166px;width:68px;height:44px;border-radius:12px;
+  background:linear-gradient(90deg,#374151,#d1d5db 40%,#6b7280);box-shadow:inset 0 -6px 0 rgba(0,0,0,.3)}
+#claw .glove{position:absolute;left:-80px;top:-140px;width:160px;height:180px;overflow:visible;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));transform-origin:50% 0}
+.glove .f{transform-box:fill-box;transform-origin:50% 0;transition:transform .25s ease}
+.glove .f1{transform:rotate(28deg)}.glove .f2{transform:rotate(10deg)}
+.glove .f3{transform:rotate(-10deg)}.glove .f4{transform:rotate(-28deg)}
+#claw.closed .glove .f{transform:rotate(0) scaleY(.82)}
+#claw.closed .glove .f1{transform:rotate(-8deg) scaleY(.85)}
+#claw.closed .glove .f4{transform:rotate(8deg) scaleY(.85)}
+#held{position:absolute;left:0;top:0;transform-origin:0 0}
+#held.swing{animation:swing 1.3s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+#held .av{position:absolute;left:-70px;top:-58px;bottom:auto;transition:none}
+
+#fx{position:absolute;inset:0;z-index:9;pointer-events:none}
+#fx .av{bottom:auto;transition:none}
+.twinkle{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;
+  background:radial-gradient(circle,#fff 0 8%,transparent 9%),
+    conic-gradient(from 0deg,transparent 0 40deg,#fff 45deg,transparent 50deg 130deg,#fff 135deg,transparent 140deg 220deg,#fff 225deg,transparent 230deg 310deg,#fff 315deg,transparent 320deg);
+  border-radius:50%;filter:drop-shadow(0 0 10px #fff);animation:twk .9s ease-out forwards}
+@keyframes twk{0%{transform:scale(0) rotate(0)}40%{transform:scale(1.4) rotate(45deg)}100%{transform:scale(0) rotate(90deg);opacity:0}}
+.confetti{position:absolute;width:14px;height:8px}
+
+/* ---------- intro (from the PEELY page) ---------- */
+#intro{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(1200px 700px at 50% -10%,rgba(255,32,32,.25),transparent 60%),
+             radial-gradient(900px 600px at 100% 110%,rgba(255,214,10,.12),transparent 60%),#0a0c12;
+  transition:opacity .8s ease, transform .8s ease}
+#intro.gone{opacity:0;transform:scale(1.08);pointer-events:none}
+.intro-wrap{position:relative;text-align:center;animation:introShake .5s ease 1.55s 1 both}
+.peely{position:relative;display:inline-flex;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;
+  font-size:260px;line-height:.95;letter-spacing:.02em;color:#FFD60A}
+.peely span{position:relative;display:inline-block;opacity:0;
+  text-shadow:0 0 .12em rgba(255,214,10,.65),0 0 .5em rgba(255,214,10,.35),0 .06em 0 #b88a00;
+  animation:letterSlam .75s cubic-bezier(.2,1.25,.4,1) forwards}
+.peely span:nth-child(1){animation-delay:.25s}.peely span:nth-child(2){animation-delay:.42s}
+.peely span:nth-child(3){animation-delay:.59s}.peely span:nth-child(4){animation-delay:.76s}
+.peely span:nth-child(5){animation-delay:.93s}
+@keyframes letterSlam{
+  0%{opacity:0;transform:translateY(-1200px) rotate(-25deg) scale(2.4)}
+  10%{opacity:1}
+  62%{opacity:1;transform:translateY(0) rotate(0) scale(1)}
+  78%{transform:translateY(-.07em) scale(1.06,.94)}
+  100%{opacity:1;transform:none}}
+@keyframes introShake{0%,100%{transform:none}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(3px,-2px)}}
+.peely::after{content:"";position:absolute;inset:-5% -10%;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%);
+  mix-blend-mode:overlay;opacity:0;transform:translateX(-120%);animation:shine 1s ease 1.75s forwards;pointer-events:none}
+@keyframes shine{0%{opacity:1;transform:translateX(-120%)}98%{opacity:1}100%{opacity:0;transform:translateX(120%)}}
+.hat{position:absolute;width:.72em;top:-.47em;left:-.1em;transform:rotate(-4deg) scale(0);transform-origin:40% 100%;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));animation:hatPop .5s cubic-bezier(.2,1.5,.4,1) 1.7s forwards}
+@keyframes hatPop{to{transform:rotate(-4deg) scale(1)}}
+.secret{position:relative;display:block;margin-top:-.15em;font-family:'Pacifico',cursive;font-size:112px;line-height:1.15;color:#ff2020;
+  text-shadow:0 0 .25em rgba(255,32,32,.7),0 0 .8em rgba(255,32,32,.35),0 .04em 0 #c40000;
+  clip-path:inset(-30% 101% -30% -10%);animation:writeOn 1.5s cubic-bezier(.55,.1,.25,1) 2.15s forwards}
+@keyframes writeOn{to{clip-path:inset(-30% -10% -30% -10%)}}
+.year{display:flex;align-items:center;justify-content:center;gap:22px;margin:10px auto 0;width:520px}
+.year .ln{flex:1;height:4px;border-radius:3px;transform:scaleX(0);box-shadow:0 0 10px rgba(34,224,107,.65);
+  animation:lineOut .8s cubic-bezier(.3,.8,.3,1) 4s forwards}
+.year .ln.l{transform-origin:right center;background:linear-gradient(270deg,#22e06b,transparent)}
+.year .ln.r{transform-origin:left center;background:linear-gradient(90deg,#22e06b,transparent)}
+@keyframes lineOut{to{transform:scaleX(1)}}
+.year b{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:78px;line-height:1;letter-spacing:.14em;margin-right:-.14em;
+  color:#22e06b;opacity:0;text-shadow:0 0 .2em rgba(34,224,107,.7),0 0 .7em rgba(34,224,107,.38),0 .05em 0 #0b7a35;
+  animation:stamp .55s cubic-bezier(.2,1.3,.4,1) 3.55s forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(3) rotate(-8deg)}55%{opacity:1;transform:scale(.92) rotate(1deg)}100%{opacity:1;transform:none}}
+.tap{position:absolute;bottom:60px;left:0;right:0;text-align:center;font-size:24px;letter-spacing:.2em;text-transform:uppercase;
+  color:#a9adbb;opacity:0;animation:fadeIn .6s ease 4.4s forwards, blink 1.4s ease-in-out 5s infinite}
+@keyframes fadeIn{to{opacity:.8}}
+@keyframes blink{50%{opacity:.3}}
+
+#reset{position:absolute;right:16px;bottom:10px;z-index:21;background:none;border:0;color:rgba(255,255,255,.25);
+  font:600 16px 'Poppins',sans-serif;cursor:pointer;padding:6px 10px}
+#reset:hover{color:rgba(255,255,255,.7)}
+#music{position:absolute;right:120px;bottom:10px;z-index:21;background:none;border:0;color:rgba(255,255,255,.25);
+  font:600 16px 'Poppins',sans-serif;cursor:pointer;padding:6px 10px}
+#music:hover{color:rgba(255,255,255,.7)}
