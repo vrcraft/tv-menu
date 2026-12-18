@@ -43,6 +43,9 @@ public class MainActivity extends Activity {
     // Re-check for menu updates when coming back to the menu after this long.
     private static final long REFRESH_AFTER_MS = 5 * 60 * 1000;
 
+    /** True while the menu is the app on screen (the Home helper checks this). */
+    static volatile boolean showing = false;
+
     private WebView web;
     private String menuUrl;
     private long lastLoad;
@@ -110,9 +113,16 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        showing = true;
         hideSystemBars();
         web.requestFocus();
         if (SystemClock.elapsedRealtime() - lastLoad > REFRESH_AFTER_MS) loadMenu();
+    }
+
+    @Override
+    protected void onPause() {
+        showing = false;
+        super.onPause();
     }
 
     // Home pressed while the menu is the Home app: jump back to the first tile.
@@ -141,6 +151,7 @@ public class MainActivity extends Activity {
     }
 
     void start(Intent i, String failMsg) {
+        HomeRedirectService.wantMenu = false; // a tile is opening something: don't pull the menu back
         runOnUiThread(() -> {
             try {
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

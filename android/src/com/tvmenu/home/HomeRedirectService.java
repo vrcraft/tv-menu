@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.accessibility.AccessibilityEvent;
@@ -32,6 +34,15 @@ public class HomeRedirectService extends AccessibilityService {
 
     private Set<String> launchers = new HashSet<>();
     private long lastLaunch;
+
+    // Google's home screen sometimes relaunches itself a few milliseconds after the
+    // menu opens and lands on top of it. So after each Home press, look again a few
+    // times and bring the menu back if Google's screen is still the one showing.
+    private static final long[] RECHECK_MS = { 400, 1000, 2000, 3500 };
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable recheck = this::bringBackIfCovered;
+    /** Home was pressed and nothing else has been opened since, so the menu should be up. */
+    static volatile boolean wantMenu = false;
 
     @Override
     public void onCreate() {
@@ -62,6 +73,10 @@ public class HomeRedirectService extends AccessibilityService {
         if (e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         CharSequence cs = e.getPackageName();
         if (cs == null) return;
+        // An app you're leaving sends one last event up to half a second late, named after
+        // a plain view (android.widget.FrameLayout). Only a real screen counts as "opened".
+        String screen = String.valueOf(e.getClassName());
+        if (screen.startsWith("android.widget.") || screen.startsWith("android.view.")) return;
         String pkg = cs.toString();
         if (pkg.equals(getPackageName())) return;
 
@@ -70,13 +85,37 @@ public class HomeRedirectService extends AccessibilityService {
             long now = SystemClock.elapsedRealtime();
             if (now - lastLaunch < 1000) return; // don't fight in a loop
             lastLaunch = now;
-            Intent i = new Intent(this, MainActivity.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-                    .putExtra(MainActivity.EXTRA_FROM_HOME, true);
-            startActivity(i);
+            wantMenu = true;
+            handler.removeCallbacks(recheck);
+            for (long ms : RECHECK_MS) handler.postDelayed(recheck, ms);
+            openMenu();
         } else if (!pkg.equals("com.android.systemui") && !pkg.equals("android")) {
+            wantMenu = false;
+            handler.removeCallbacks(recheck);
             paused = false; // you went into some other app: Home goes to the menu again
         }
+    }
+
+    private void bringBackIfCovered() {
+        if (paused || !wantMenu || MainActivity.showing) return;
+        try {
+            openMenu();
+        } catch (Exception ex) {
+            CrashLog.save(this, "Home helper error", ex);
+        }
+    }
+
+    private void openMenu() {
+        Intent i = new Intent(this, MainActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
+                .putExtra(MainActivity.EXTRA_FROM_HOME, true);
+        startActivity(i);
+    }
+
+    @Override
+    public void onDestroy() {
+        handler.removeCallbacks(recheck);
+        super.onDestroy();
     }
 
     @Override
