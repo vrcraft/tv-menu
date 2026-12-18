@@ -10,6 +10,9 @@
 //                         this menu once you open another app)
 //   homeSetup: true       opens Settings > Accessibility to turn on the Home
 //                         button helper ("TV Menu Home button")
+//   myPc: true            shows the PC's screen through Moonlight (Home comes back here)
+//   refresh: true         loads the newest menu (use this instead of Force stop, which
+//                         makes Android switch the Home button helper off)
 //   update: true          downloads and installs the newest TV Menu app
 //   page: "folder/index.html"  opens a page that lives next to the menu (Back returns here)
 //   logo: "name"          uses that drawing from logos.js
@@ -25,6 +28,7 @@ window.MENU = {
       title: "Apps",
       tiles: [
         { label: "Peely Claw",  page: "peely/index.html", logo: "peely" },
+        { label: "My PC",       myPc: true },
         { label: "YouTube",     app: "com.google.android.youtube.tv" },
         { label: "Netflix",     app: "com.netflix.ninja" },
         { label: "Disney+",     app: "com.disney.disneyplus" },
@@ -40,6 +44,7 @@ window.MENU = {
         { label: "Google TV Home",    googleHome: true },
         { label: "Installed apps",    appList: true },
         { label: "Next album",        shuffle: true },
+        { label: "Refresh menu",      refresh: true },
         // Home button setup / Update app tiles removed: the Home helper is set up
         // over the cable (adb), and app updates go over the cable too. See README notes.
       ],

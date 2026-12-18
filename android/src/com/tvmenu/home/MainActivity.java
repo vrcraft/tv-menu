@@ -208,6 +208,27 @@ public class MainActivity extends Activity {
                     || pm.getLaunchIntentForPackage(pkg) != null;
         }
 
+        /**
+         * "My PC" tile: goes straight to the PC's desktop in Moonlight. Which PC is
+         * stored on the box (set over the cable, so it never goes on GitHub):
+         *   adb shell settings put global tvmenu_pc_uuid <id from Sunshine>
+         * Without it, Moonlight opens on its list of PCs.
+         */
+        @JavascriptInterface
+        public void openPc() {
+            String uuid = Settings.Global.getString(a.getContentResolver(), "tvmenu_pc_uuid");
+            if (uuid == null || uuid.isEmpty() || !isInstalled("com.limelight")) {
+                launchApp("com.limelight");
+                return;
+            }
+            Intent i = new Intent()
+                    .setClassName("com.limelight", "com.limelight.ShortcutTrampoline")
+                    .putExtra("UUID", uuid)
+                    .putExtra("AppName", "Desktop")
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            a.start(i, "Couldn't open Moonlight");
+        }
+
         /** Opens Google TV's own home screen, and lets it stay until another app opens. */
         @JavascriptInterface
         public void openGoogleHome() {
