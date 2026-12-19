@@ -27,7 +27,6 @@ window.MENU = {
     {
       title: "Apps",
       tiles: [
-        { label: "Peely Claw",  page: "peely/index.html", logo: "peely" },
         { label: "My PC",       myPc: true },
         { label: "YouTube",     app: "com.google.android.youtube.tv" },
         { label: "Netflix",     app: "com.netflix.ninja" },
