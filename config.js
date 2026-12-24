@@ -4,7 +4,7 @@
 //   app: "package.name"   opens an installed Android app
 //   url: "https://..."    opens a web page in the box's browser
 //   settings: true        opens the Android TV settings
-//   shuffle: true         switches to the next album in release order (plays its intro)
+//   shuffle: true         switches to the next album cover in release order
 //   appList: true         shows every installed app and its package name
 //   googleHome: true      opens Google TV's own home screen (Home goes back to
 //                         this menu once you open another app)

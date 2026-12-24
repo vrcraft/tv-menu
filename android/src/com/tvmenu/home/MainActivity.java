@@ -47,6 +47,7 @@ public class MainActivity extends Activity {
     static volatile boolean showing = false;
 
     private WebView web;
+    private IntroVideo intro;
     private String menuUrl;
     private long lastLoad;
     private boolean usingBundled;
@@ -71,7 +72,10 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(this), "AndroidTV");
         web.setWebViewClient(new MenuClient(this));
 
-        setContentView(web);
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.addView(web);
+        setContentView(root);
+        intro = new IntroVideo(this, root);
         hideSystemBars();
         loadMenu();
         web.requestFocus();
@@ -117,12 +121,32 @@ public class MainActivity extends Activity {
         hideSystemBars();
         web.requestFocus();
         if (SystemClock.elapsedRealtime() - lastLoad > REFRESH_AFTER_MS) loadMenu();
+        intro.playIfDue();
     }
 
     @Override
     protected void onPause() {
         showing = false;
         super.onPause();
+    }
+
+    // Left the menu (or the TV turned off) during the intro: don't keep playing.
+    @Override
+    protected void onStop() {
+        intro.covered();
+        super.onStop();
+    }
+
+    @Override
+    protected void onDestroy() {
+        intro.destroy();
+        super.onDestroy();
+    }
+
+    /** The intro video finished or was skipped: slide the tiles in. */
+    void introEnded() {
+        web.requestFocus();
+        js("window.Menu && Menu.resetTiles()");
     }
 
     // Home pressed while the menu is the Home app: jump back to the first tile.
@@ -135,6 +159,7 @@ public class MainActivity extends Activity {
     // The remote's Back button goes to the menu (jump to first tile) instead of closing the app.
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
+        if (intro.handleKey(e)) return true;
         if (e.getKeyCode() == KeyEvent.KEYCODE_BACK) {
             if (e.getAction() == KeyEvent.ACTION_UP) js("window.Menu && Menu.home()");
             return true;

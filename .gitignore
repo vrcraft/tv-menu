@@ -3,3 +3,7 @@ android/build/
 
 # Local helper scripts and previews (they have PC paths in them; the menu does not need them)
 tools/
+
+# The intro video (and its music) stays on the PC and the TV box, never on the public site
+media/
+*.mp4

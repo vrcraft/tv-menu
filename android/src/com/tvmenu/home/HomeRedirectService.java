@@ -48,6 +48,8 @@ public class HomeRedirectService extends AccessibilityService {
     public void onCreate() {
         super.onCreate();
         CrashLog.install(this);
+        IntroVideo.watch(this);
+        IntroVideo.setOnWake(this::goToMenu);          // TV turned on: menu + intro video
     }
 
     @Override
@@ -85,15 +87,21 @@ public class HomeRedirectService extends AccessibilityService {
             long now = SystemClock.elapsedRealtime();
             if (now - lastLaunch < 1000) return; // don't fight in a loop
             lastLaunch = now;
-            wantMenu = true;
-            handler.removeCallbacks(recheck);
-            for (long ms : RECHECK_MS) handler.postDelayed(recheck, ms);
-            openMenu();
+            goToMenu();
         } else if (!pkg.equals("com.android.systemui") && !pkg.equals("android")) {
             wantMenu = false;
             handler.removeCallbacks(recheck);
             paused = false; // you went into some other app: Home goes to the menu again
         }
+    }
+
+    /** Opens the menu and makes sure it stays up for the next few seconds. */
+    private void goToMenu() {
+        paused = false;
+        wantMenu = true;
+        handler.removeCallbacks(recheck);
+        for (long ms : RECHECK_MS) handler.postDelayed(recheck, ms);
+        openMenu();
     }
 
     private void bringBackIfCovered() {
@@ -115,6 +123,7 @@ public class HomeRedirectService extends AccessibilityService {
     @Override
     public void onDestroy() {
         handler.removeCallbacks(recheck);
+        IntroVideo.setOnWake(null);
         super.onDestroy();
     }
 

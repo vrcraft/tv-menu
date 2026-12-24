@@ -14,28 +14,13 @@
 <body>
   <!-- Everything is drawn on a fixed 1920x1080 "stage" that gets scaled to fit the screen. -->
   <div id="stage">
-    <!-- Background: the current album's cover (or video), slowly moving, darkened for readability -->
-    <div id="albumbg"></div>
+    <!-- Background: a random album cover, darkened for readability (profile.js) -->
+    <img id="albumbg" alt="">
     <div id="shade"></div>
-
-    <!-- The band, bobbing along the bottom -->
-    <div id="band">
-      <img src="img/chibi1.png" alt="">
-      <img src="img/chibi2.png" alt="">
-      <img src="img/chibi3.png" alt="">
-      <img src="img/chibi4.png" alt="">
-    </div>
-
-    <!-- Please Please Me: the four Beatles leaning in from the edges (ppm.js) -->
-    <div id="ppmband" hidden></div>
-    <!-- With the Beatles: the four faces scattered on the black (wtb.js) -->
-    <div id="wtbband" hidden></div>
-    <!-- Help!: the four parachute down and stand on the bottom (help.js) -->
-    <div id="helpband" hidden></div>
 
     <header id="topbar">
       <div id="brand">
-        <img id="drum" src="img/drum.png" alt="">
+        <img id="emblem" alt="">
         <div id="title"></div>
       </div>
       <div id="clock">
@@ -44,31 +29,15 @@
       </div>
     </header>
     <main id="rows"></main>
-    <!-- Beatles for Sale: small autumn leaves drifting down in front (bfs.js) -->
-    <div id="leaves" hidden></div>
     <div id="toast" hidden></div>
 
-    <!-- Album intro that plays when the menu opens -->
+    <!-- PC preview of the intro video (the TV app plays its own copy) -->
     <div id="intro" hidden></div>
   </div>
 
   <script src="config.js"></script>
   <script src="logos.js"></script>
   <script src="albums.js"></script>
-  <script src="ppm.js"></script>
-  <script src="wtb.js"></script>
-  <script src="ahdn.js"></script>
-  <script src="bfs.js"></script>
-  <script src="help.js"></script>
-  <script src="fab.js"></script>
-  <script src="rs.js"></script>
-  <script src="rev.js"></script>
-  <script src="sgt.js"></script>
-  <script src="mmt.js"></script>
-  <script src="white.js"></script>
-  <script src="ys.js"></script>
-  <script src="abbey.js"></script>
-  <script src="lib.js"></script>
   <script src="profile.js"></script>
   <script src="bridge.js"></script>
   <script src="app.js"></script>
